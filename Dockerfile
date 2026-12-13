@@ -1,8 +1,8 @@
 FROM python:3.12-slim 
 WORKDIR /app 
 RUN apt-get update && \
-   apt-install curl jq libpq-dev && \
-   rm -rf /var/lib/dist
+   apt-get install curl jq libpq-dev && \
+  rm -rf /var/lib/apt/lists/*
 RUN useradd -m appgroup 
 USER appuser
 RUN python3 -m venv /opt/venv 
