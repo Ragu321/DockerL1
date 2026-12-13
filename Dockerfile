@@ -3,7 +3,7 @@ WORKDIR /app
 RUN apt-get update && \
    apt-get install -y curl jq libpq-dev && \
   rm -rf /var/lib/apt/lists/*
-RUN useradd -m appgroup 
+RUN useradd -m appuser
 RUN python3 -m venv /opt/venv 
 ENV PATH="/opt/venv/bin:$PATH" 
 COPY requirements.txt . 
