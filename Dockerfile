@@ -6,7 +6,7 @@ RUN apt-get update && \
 RUN useradd -m appgroup 
 USER appuser
 RUN python3 -m venv /opt/venv 
-ENV PATH="/opt/venv/bin:$PATH 
+ENV PATH="/opt/venv/bin:$PATH" 
 COPY requirements.txt . 
 RUN pip install -r requirements.txt 
 COPY app.py chown appuser:appuser . 
