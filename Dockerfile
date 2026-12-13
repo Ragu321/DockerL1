@@ -9,7 +9,8 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt . 
 RUN pip install -r requirements.txt 
 COPY  --chown=appuser:appuser app.py . 
-RUN mkdir -p /app/logs && \ 
+RUN  set -x && \ 
+   mkdir -p /app/logs && \ 
    chown appuser:appuser /app/logs &&  \
    chmod 700 /app/logs 
 user  appuser 
