@@ -10,7 +10,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt 
 COPY  --chown=appuser:appuser app.py . 
 RUN mkdir -p /app/logs && \ 
-   chown appuser:appuser /app/log &&  \
+   chown appuser:appuser /app/logs &&  \
    chmod 700 /app/logs 
 user  appuser 
 EXPOSE 5000
